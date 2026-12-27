@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Who Had What: split a bill by what people ordered</title>
+<meta name="description" content="Tap who had each thing. Service is shared fairly and every penny adds up. No account needed.">
+<meta name="theme-color" content="#0e3b2e">
+<meta property="og:title" content="Who Had What">
+<meta property="og:description" content="Split a bill by what people actually ordered.">
+<meta property="og:image" content="https://a1-phys.github.io/who-had-what/docs/screenshot.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1 translate="no">Who Had What</h1>
+  <button type="button" class="quiet" id="new">New bill</button>
+</header>
+
+<main>
+  <section class="split" aria-labelledby="split-title">
+    <h2 id="split-title" class="sr">The split</h2>
+    <p class="total"><span id="total"></span> <span class="total-note" id="total-note"></span></p>
+    <div class="strip" id="strip" aria-hidden="true"></div>
+  </section>
+
+  <div class="columns">
+    <section class="bill" aria-labelledby="bill-title">
+      <h2 id="bill-title">The bill</h2>
+      <p class="hint">Tap everyone who had each thing. Shared things split evenly.</p>
+      <ul class="items" id="items"></ul>
+      <button type="button" class="add" id="add-item">Add something</button>
+
+      <div class="extras">
+        <label class="field">Service
+          <span class="affix"><input id="service" type="text" inputmode="decimal" autocomplete="off"><span>%</span></span>
+        </label>
+        <label class="field">Money off
+          <span class="affix"><span id="symbol"></span><input id="discount" type="text" inputmode="decimal" autocomplete="off"></span>
+        </label>
+        <label class="field">Currency
+          <select id="currency">
+            <option value="GBP">£ pounds</option>
+            <option value="EUR">€ euros</option>
+            <option value="USD">$ dollars</option>
+          </select>
+        </label>
+      </div>
+      <p class="problem" id="problem" role="alert"></p>
+    </section>
+
+    <section class="owed" aria-labelledby="owed-title">
+      <h2 id="owed-title">Who owes what</h2>
+      <ul class="people" id="people"></ul>
+      <button type="button" class="add" id="add-person">Add a person</button>
+      <div class="send">
+        <button type="button" class="button" id="copy">Copy for the group chat</button>
+        <button type="button" class="button ghost" id="link">Copy link</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+      <p class="privacy">The bill is stored in this browser. A copied link holds the whole bill, so anyone you send it to can see it.</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>
